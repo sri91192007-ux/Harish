@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarka — Modern Indian Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EF;
+    --paper-2:#F2ECE0;
+    --ink:#20261F;
+    --ink-soft:#5B6358;
+    --turmeric:#E2992A;
+    --chili:#B23A16;
+    --leaf:#4B6353;
+    --line:#E1D9C8;
+    --card:#FFFDF9;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(250,246,239,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, padding .3s ease;
+  }
+  header.scrolled{ border-color:var(--line); }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 32px;
+    max-width:1120px;
+    margin:0 auto;
+    transition:padding .3s ease;
+  }
+  header.scrolled nav{ padding:14px 32px; }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--chili);
+    display:inline-block;
+  }
+  .navlinks{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    letter-spacing:0.02em;
+  }
+  .navlinks a{
+    position:relative;
+    padding-bottom:4px;
+    color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{ color:var(--ink); }
+  .navlinks a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--chili);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .nav-cta{
+    font-size:13.5px;
+    font-weight:500;
+    padding:10px 20px;
+    border:1px solid var(--ink);
+    border-radius:999px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+  .navlinks{align-items:center;}
+  .burger{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:170px 32px 90px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--chili);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+    opacity:0;
+    animation:fadeUp .8s ease .1s forwards;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:1px;
+    background:var(--chili);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(48px,7vw,84px);
+    line-height:0.96;
+    opacity:0;
+    animation:fadeUp .9s ease .25s forwards;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--chili);
+    font-weight:500;
+  }
+  .hero p.lead{
+    margin-top:26px;
+    max-width:440px;
+    font-size:17px;
+    color:var(--ink-soft);
+    opacity:0;
+    animation:fadeUp .9s ease .4s forwards;
+  }
+  .hero-actions{
+    margin-top:36px;
+    display:flex;
+    gap:16px;
+    opacity:0;
+    animation:fadeUp .9s ease .55s forwards;
+  }
+  .btn{
+    padding:14px 26px;
+    border-radius:999px;
+    font-size:14.5px;
+    font-weight:500;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(32,38,31,0.25); }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+
+  /* ---------- HERO ARTWORK: the tarka scene ---------- */
+  .hero-art{
+    position:relative;
+    opacity:0;
+    animation:fadeIn 1.2s ease .3s forwards;
+  }
+  .hero-art svg{ width:100%; height:auto; overflow:visible; }
+  .draw-path{
+    stroke-dasharray:1200;
+    stroke-dashoffset:1200;
+    animation:draw 2.2s cubic-bezier(.65,0,.35,1) .6s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .steam{
+    transform-origin:bottom center;
+    animation:rise 4s ease-in-out infinite;
+    opacity:0;
+  }
+  .steam.s1{ animation-delay:.2s; }
+  .steam.s2{ animation-delay:1.4s; }
+  .steam.s3{ animation-delay:2.6s; }
+  @keyframes rise{
+    0%{ transform:translateY(0) scaleX(1); opacity:0; }
+    15%{ opacity:.55; }
+    70%{ opacity:.15; }
+    100%{ transform:translateY(-46px) scaleX(1.4); opacity:0; }
+  }
+
+  .spice{
+    animation:drop 2.6s ease-in .8s both;
+  }
+  @keyframes drop{
+    0%{ transform:translateY(-70px); opacity:0; }
+    55%{ opacity:1; }
+    75%{ transform:translateY(0); opacity:1; }
+    82%{ transform:translateY(-4px); }
+    100%{ transform:translateY(0); opacity:1; }
+  }
+  .ripple{
+    animation:ripple 2.8s ease-out infinite;
+    transform-origin:center;
+  }
+  @keyframes ripple{
+    0%{ transform:scale(0.3); opacity:0; }
+    10%{ opacity:.5; }
+    100%{ transform:scale(1); opacity:0; }
+  }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding:100px 0; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:56px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--leaf);
+  }
+  .section-head h2{
+    font-size:clamp(30px,4vw,44px);
+    margin-top:8px;
+  }
+  .section-head p{
+    max-width:320px;
+    color:var(--ink-soft);
+    font-size:15px;
+    padding-bottom:6px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- STORY ---------- */
+  .story{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .story-art svg{ width:100%; }
+  .story p{
+    color:var(--ink-soft);
+    font-size:16.5px;
+    margin-bottom:18px;
+    max-width:480px;
+  }
+  .story-marks{
+    display:flex;
+    gap:34px;
+    margin-top:32px;
+  }
+  .story-mark .num{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    color:var(--chili);
+  }
+  .story-mark .lbl{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .dish{
+    background:var(--card);
+    padding:34px 30px;
+    transition:background .3s ease;
+    position:relative;
+  }
+  .dish:hover{ background:var(--paper-2); }
+  .dish .icon{
+    width:44px; height:44px;
+    margin-bottom:22px;
+    color:var(--leaf);
+  }
+  .dish:hover .icon .wiggle{ animation:wiggle 1.6s ease-in-out infinite; }
+  @keyframes wiggle{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-3px) rotate(-4deg); }
+  }
+  .dish h3{
+    font-size:19px;
+    font-weight:500;
+    margin-bottom:8px;
+  }
+  .dish p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    min-height:42px;
+  }
+  .dish .price{
+    font-size:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px dashed var(--line);
+    padding-top:14px;
+  }
+  .dish .price .tagchip{
+    font-size:10.5px;
+    color:var(--chili);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- SPICE STRIP ---------- */
+  .spice-strip{
+    padding:70px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .spice-row{
+    display:flex;
+    gap:60px;
+    justify-content:space-between;
+  }
+  .spice-item{
+    text-align:center;
+    flex:1;
+  }
+  .spice-item svg{ width:48px; height:48px; color:var(--turmeric); }
+  .spice-item span{
+    display:block;
+    margin-top:12px;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+  }
+  .spice-item:nth-child(2) svg{ color:var(--chili); }
+  .spice-item:nth-child(3) svg{ color:var(--leaf); }
+  .spice-item:nth-child(4) svg{ color:var(--turmeric); }
+  .spice-item:nth-child(5) svg{ color:var(--chili); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .quotes{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:36px;
+  }
+  .quote{
+    padding:30px 0 0;
+    border-top:1px solid var(--line);
+  }
+  .quote p{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:19px;
+    line-height:1.45;
+    margin-bottom:20px;
+  }
+  .quote .who{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* ---------- VISIT ---------- */
+  .visit{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  .visit-info dl{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    row-gap:18px;
+    font-size:15px;
+  }
+  .visit-info dt{ color:var(--ink-soft); }
+  .visit-info dd{ font-weight:500; }
+  .map-frame{
+    border-radius:14px;
+    border:1px solid var(--line);
+    overflow:hidden;
+    aspect-ratio:4/3;
+    background:var(--paper-2);
+    position:relative;
+  }
+  .map-frame svg{ width:100%; height:100%; }
+
+  /* ---------- RESERVE ---------- */
+  .reserve{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:24px;
+    padding:64px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .reserve h2{ font-size:clamp(28px,3.6vw,40px); color:var(--paper); }
+  .reserve p{ color:#C9CFC4; margin-top:14px; max-width:380px; font-size:15px; }
+  form.book{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  form.book .full{ grid-column:1/-1; }
+  form.book label{
+    font-size:12px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:#9FA79A;
+    display:block;
+    margin-bottom:6px;
+  }
+  form.book input, form.book select{
+    width:100%;
+    background:#2B322A;
+    border:1px solid #454E42;
+    color:var(--paper);
+    padding:12px 14px;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    outline:none;
+    transition:border-color .2s ease;
+  }
+  form.book input:focus, form.book select:focus{ border-color:var(--turmeric); }
+  form.book button{
+    background:var(--turmeric);
+    color:var(--ink);
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  form.book button:hover{ transform:translateY(-2px); background:#EEB35C; }
+  .success{
+    display:none;
+    align-items:center;
+    gap:10px;
+    color:var(--turmeric);
+    font-size:14px;
+    margin-top:4px;
+  }
+  .success svg{ width:18px; height:18px; }
+  .success.show{ display:flex; animation:fadeUp .5s ease forwards; }
+  .checkpath{
+    stroke-dasharray:24;
+    stroke-dashoffset:24;
+    animation:checkdraw .5s ease forwards .1s;
+  }
+  @keyframes checkdraw{ to{ stroke-dashoffset:0; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:70px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  .foot-grid{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-bottom:50px;
+  }
+  .foot-brand .logo{ margin-bottom:14px; }
+  .foot-brand p{ color:var(--ink-soft); font-size:14px; max-width:260px; }
+  .foot-col h4{
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .foot-col a{
+    display:block;
+    font-size:14.5px;
+    margin-bottom:10px;
+    color:var(--ink);
+    transition:color .2s ease;
+  }
+  .foot-col a:hover{ color:var(--chili); }
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    .hero{ grid-template-columns:1fr; padding-top:130px; }
+    .hero-art{ order:-1; max-width:340px; margin:0 auto 20px; }
+    .story{ grid-template-columns:1fr; }
+    .menu-grid{ grid-template-columns:1fr 1fr; }
+    .spice-row{ flex-wrap:wrap; row-gap:30px; }
+    .spice-item{ flex:0 0 30%; }
+    .quotes{ grid-template-columns:1fr; }
+    .visit{ grid-template-columns:1fr; }
+    .reserve{ grid-template-columns:1fr; padding:40px 26px; border-radius:18px; }
+    form.book{ grid-template-columns:1fr; }
+  }
+  @media (max-width:560px){
+    .menu-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:0.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="logo"><span class="dot"></span>TARKA</div>
+    <div class="navlinks">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+      <a href="#reserve" class="nav-cta">Reserve a table</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">Modern Indian Kitchen</div>
+    <h1>Flavor begins<br>with the <em>temper.</em></h1>
+    <p class="lead">Tarka — the sizzle of whole spices in hot ghee — is the first move in almost every dish we cook. It's also the reason we named the place. Come taste where it leads.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn btn-primary">Reserve a table</a>
+      <a href="#menu" class="btn btn-ghost">View the menu</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- steam -->
+      <path class="steam s1" d="M150 150 C140 130, 160 120, 150 100 C140 80, 160 70, 152 50" stroke="#B7BDAF" stroke-width="3" stroke-linecap="round"/>
+      <path class="steam s2" d="M210 140 C200 120, 220 110, 210 90 C200 70, 220 60, 212 42" stroke="#B7BDAF" stroke-width="3" stroke-linecap="round"/>
+      <path class="steam s3" d="M270 150 C260 130, 280 120, 270 100 C260 80, 280 70, 272 50" stroke="#B7BDAF" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- karahi / pan -->
+      <ellipse class="ripple" cx="210" cy="248" rx="118" ry="30" stroke="#E2992A" stroke-width="2"/>
+      <path class="draw-path" d="M70 235 C70 300, 130 330, 210 330 C290 330, 350 300, 350 235" stroke="#20261F" stroke-width="4" stroke-linecap="round"/>
+      <ellipse class="draw-path" cx="210" cy="235" rx="140" ry="26" stroke="#20261F" stroke-width="4"/>
+      <line class="draw-path" x1="66" y1="232" x2="18" y2="222" stroke="#20261F" stroke-width="8" stroke-linecap="round"/>
+      <line class="draw-path" x1="354" y1="232" x2="402" y2="222" stroke="#20261F" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- spices dropping -->
+      <circle class="spice" cx="170" cy="222" r="6" fill="#B23A16"/>
+      <circle class="spice" cx="196" cy="218" r="5" fill="#E2992A" style="animation-delay:1s"/>
+      <circle class="spice" cx="222" cy="224" r="6" fill="#4B6353" style="animation-delay:1.3s"/>
+      <circle class="spice" cx="246" cy="219" r="5" fill="#B23A16" style="animation-delay:1.6s"/>
+      <rect class="spice" x="205" y="215" width="14" height="4" rx="2" fill="#E2992A" style="animation-delay:.7s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section id="story">
+  <div class="wrap story">
+    <div class="story-art reveal">
+      <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="150" r="118" stroke="#E1D9C8" stroke-width="1.5"/>
+        <path d="M90 150 Q150 90 210 150 Q150 210 90 150 Z" stroke="#4B6353" stroke-width="2.5"/>
+        <circle cx="150" cy="150" r="10" fill="#B23A16"/>
+        <path d="M150 60 V90" stroke="#E2992A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M150 210 V240" stroke="#E2992A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 150 H90" stroke="#E2992A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M210 150 H240" stroke="#E2992A" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow" style="animation:none;opacity:1;">Our Story</div>
+      <h2 style="margin:14px 0 22px;font-size:clamp(28px,3.6vw,40px);">One technique, a hundred kitchens across India.</h2>
+      <p>Tarka opened in 2019 with a simple idea: build a menu around the moment a spice hits hot oil, not around a single region. Our kitchen borrows the mustard-seed tempers of the south, the ghee-and-cumin base of the north, and the slow-cooked dals of home cooking everywhere in between.</p>
+      <p>Everything is made from scratch daily — spice blends ground in-house, bread proofed to order, and stock simmered for hours before it ever reaches a pan.</p>
+      <div class="story-marks">
+        <div class="story-mark"><div class="num">2019</div><div class="lbl">Est. in the city</div></div>
+        <div class="story-mark"><div class="num">14</div><div class="lbl">House spice blends</div></div>
+        <div class="story-mark"><div class="num">100%</div><div class="lbl">Scratch kitchen</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="tag">Signatures</div>
+        <h2>From the tarka pan</h2>
+      </div>
+      <p>A short list of what we're known for. The full menu changes with the season and the market.</p>
+    </div>
+
+    <div class="menu-grid reveal">
+      <div class="dish">
+        <svg class="icon wiggle" viewBox="0 0 48 48" fill="none"><path d="M8 30 Q24 40 40 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 30 C12 18 20 12 24 12 C28 12 36 18 36 30" stroke="currentColor" stroke-width="2.5"/><path d="M18 12 L14 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Chana Masala Tarka</h3>
+        <p>Chickpeas simmered in tomato and ginger, finished with a cumin-mustard temper.</p>
+        <div class="price"><span class="tagchip">Vegan</span><span class="mono">₹ 320</span></div>
+      </div>
+
+      <div class="dish">
+        <svg class="icon wiggle" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="30" rx="16" ry="7" stroke="currentColor" stroke-width="2.5"/><path d="M10 30 C10 16 18 12 24 12 C30 12 38 16 38 30" stroke="currentColor" stroke-width="2.5"/></svg>
+        <h3>Smoked Lamb Biryani</h3>
+        <p>Layered basmati, charcoal-smoked lamb, saffron, and crisp fried onion.</p>
+        <div class="price"><span class="tagchip">Chef's pick</span><span class="mono">₹ 540</span></div>
+      </div>
+
+      <div class="dish">
+        <svg class="icon wiggle" viewBox="0 0 48 48" fill="none"><path d="M14 18 L34 18 L30 40 L18 40 Z" stroke="currentColor" stroke-width="2.5"/><path d="M18 18 C18 10 30 10 30 18" stroke="currentColor" stroke-width="2.5"/></svg>
+        <h3>Ginger Cardamom Chai</h3>
+        <p>Slow-brewed black tea, whole spice, hand-frothed with full-cream milk.</p>
+        <div class="price"><span class="tagchip">House brew</span><span class="mono">₹ 140</span></div>
+      </div>
+
+      <div class="dish">
+        <svg class="icon wiggle" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="2.5"/><path d="M17 24 Q24 17 31 24 Q24 31 17 24 Z" stroke="currentColor" stroke-width="2"/></svg>
+        <h3>Malabar Fish Curry</h3>
+        <p>Coconut, curry leaf, and kokum — a coastal tarka finished tableside.</p>
+        <div class="price"><span class="tagchip">Gluten-free</span><span class="mono">₹ 480</span></div>
+      </div>
+
+      <div class="dish">
+        <svg class="icon wiggle" viewBox="0 0 48 48" fill="none"><rect x="10" y="20" width="28" height="14" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M16 20 C16 12 32 12 32 20" stroke="currentColor" stroke-width="2.5"/></svg>
+        <h3>Tandoori Butter Naan</h3>
+        <p>Charred in the clay oven, brushed with garlic butter and coriander.</p>
+        <div class="price"><span class="tagchip">Best seller</span><span class="mono">₹ 90</span></div>
+      </div>
+
+      <div class="dish">
+        <svg class="icon wiggle" viewBox="0 0 48 48" fill="none"><path d="M24 8 C24 8 14 22 14 30 C14 37 19 42 24 42 C29 42 34 37 34 30 C34 22 24 8 24 8 Z" stroke="currentColor" stroke-width="2.5"/></svg>
+        <h3>Saffron Pistachio Kulfi</h3>
+        <p>Dense, slow-frozen milk custard, saffron thread, crushed pistachio.</p>
+        <div class="price"><span class="tagchip">Dessert</span><span class="mono">₹ 180</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPICE STRIP ================= -->
+<section class="spice-strip">
+  <div class="wrap">
+    <div class="spice-row reveal">
+      <div class="spice-item">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 6 C30 16 38 22 38 30 C38 38.8 31.7 44 24 44 C16.3 44 10 38.8 10 30 C10 22 18 16 24 6Z" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span>Turmeric</span>
+      </div>
+      <div class="spice-item">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M8 30 C8 30 16 10 24 10 C32 10 40 30 40 30 C40 30 32 20 24 20 C16 20 8 30 8 30Z" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span>Kashmiri chili</span>
+      </div>
+      <div class="spice-item">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="30" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="36" cy="30" r="5" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span>Cardamom</span>
+      </div>
+      <div class="spice-item">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M14 14 C24 14 24 24 34 24 C24 24 24 34 14 34" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span>Cinnamon</span>
+      </div>
+      <div class="spice-item">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 L27 20 L39 20 L29 27 L33 39 L24 31 L15 39 L19 27 L9 20 L21 20 Z" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Mustard seed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="tag">Word of mouth</div><h2>What guests notice first</h2></div>
+    </div>
+    <div class="quotes reveal">
+      <div class="quote">
+        <p>"The tarka on the dal actually crackles at the table. Small thing, huge difference."</p>
+        <div class="who">— Local food newsletter</div>
+      </div>
+      <div class="quote">
+        <p>"First Indian menu I've seen that explains technique instead of just listing regions."</p>
+        <div class="who">— Regular guest, Friday table</div>
+      </div>
+      <div class="quote">
+        <p>"Biryani has real smoke on it, not just a garnish. Worth the wait."</p>
+        <div class="who">— Weekend walk-in</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section id="visit">
+  <div class="wrap visit">
+    <div class="visit-info reveal">
+      <div class="tag" style="margin-bottom:14px;">Visit</div>
+      <h2 style="margin-bottom:28px;">Find the table.</h2>
+      <dl>
+        <dt>Address</dt><dd>142 Church Street, near MG Road</dd>
+        <dt>Hours</dt><dd>Tue–Sun, 12:00–15:00 &amp; 18:30–23:00<br>Closed Mondays</dd>
+        <dt>Phone</dt><dd>+91 98450 12345</dd>
+        <dt>Parking</dt><dd>Valet after 7 PM</dd>
+      </dl>
+    </div>
+    <div class="map-frame reveal">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+        <rect width="400" height="300" fill="#F2ECE0"/>
+        <path d="M0 90 H400 M0 180 H400 M120 0 V300 M280 0 V300" stroke="#E1D9C8" stroke-width="1.5"/>
+        <path d="M120 90 L280 90 L280 180 L120 180 Z" fill="none" stroke="#B23A16" stroke-width="2"/>
+        <circle cx="200" cy="135" r="8" fill="#B23A16"/>
+        <circle cx="200" cy="135" r="16" fill="none" stroke="#B23A16" stroke-width="1.5" class="ripple"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVE ================= -->
+<section id="reserve">
+  <div class="wrap">
+    <div class="reserve reveal">
+      <div>
+        <h2>Book your table</h2>
+        <p>We hold reservations for 15 minutes past the booked time. For parties of 8 or more, call us directly.</p>
+      </div>
+      <form class="book" id="bookForm">
+        <div>
+          <label>Name</label>
+          <input type="text" required placeholder="Your name">
+        </div>
+        <div>
+          <label>Phone</label>
+          <input type="tel" required placeholder="+91 00000 00000">
+        </div>
+        <div>
+          <label>Date</label>
+          <input type="date" required>
+        </div>
+        <div>
+          <label>Time</label>
+          <input type="time" required>
+        </div>
+        <div class="full">
+          <label>Guests</label>
+          <select>
+            <option>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+            <option>5 guests</option>
+            <option>6+ guests</option>
+          </select>
+        </div>
+        <div class="full">
+          <button type="submit">Confirm reservation →</button>
+          <div class="success" id="successMsg">
+            <svg viewBox="0 0 24 24" fill="none"><path class="checkpath" d="M5 13 L10 18 L19 7" stroke="#E2992A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Request received — we'll confirm by phone shortly.</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot"></span>TARKA</div>
+        <p>A modern Indian kitchen built around one technique — spice tempered in hot oil — and everything that grows from it.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#story">Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <div class="foot-col">
+        <h4>Reservations</h4>
+        <a href="#reserve">Book a table</a>
+        <a href="tel:+919845012345">+91 98450 12345</a>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tarka Kitchen. All rights reserved.</span>
+      <span>142 Church Street</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header shrink
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // reservation form (front-end only)
+  const form = document.getElementById('bookForm');
+  const success = document.getElementById('successMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.remove('show');
+    void success.offsetWidth; // restart animation
+    success.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
